@@ -230,3 +230,28 @@
 @keyframes shimmer {
   100% { transform: translateX(100%); }
 }
+
+
+/* M90 free-skills pass: pastel status cards, mobile input and keyboard access. */
+@layer components {
+  .premium-card { border-radius: 1.25rem; }
+  .status-purple { background: linear-gradient(145deg,hsl(270 76% 90%),hsl(270 72% 96%)); border-color:hsl(270 55% 79%); }
+  .status-blue { background: linear-gradient(145deg,hsl(210 89% 89%),hsl(210 88% 96%)); border-color:hsl(210 65% 77%); }
+  .status-orange { background: linear-gradient(145deg,hsl(35 95% 88%),hsl(35 95% 96%)); border-color:hsl(35 80% 74%); }
+  .status-green { background: linear-gradient(145deg,hsl(150 66% 86%),hsl(150 60% 95%)); border-color:hsl(150 45% 70%); }
+  .status-red { background: linear-gradient(145deg,hsl(0 87% 91%),hsl(0 82% 97%)); border-color:hsl(0 64% 80%); }
+  .dark .status-purple { background:linear-gradient(145deg,hsl(270 35% 23%),hsl(270 20% 13%));border-color:hsl(270 40% 35%); }
+  .dark .status-blue { background:linear-gradient(145deg,hsl(210 40% 23%),hsl(210 22% 13%));border-color:hsl(210 42% 35%); }
+  .dark .status-orange { background:linear-gradient(145deg,hsl(35 42% 23%),hsl(35 20% 13%));border-color:hsl(35 42% 35%); }
+  .dark .status-green { background:linear-gradient(145deg,hsl(150 35% 21%),hsl(150 20% 12%));border-color:hsl(150 42% 32%); }
+  .dark .status-red { background:linear-gradient(145deg,hsl(0 40% 23%),hsl(0 22% 13%));border-color:hsl(0 42% 35%); }
+}
+@media (max-width: 640px) {
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px; }
+  .premium-card { padding: 1rem; }
+}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto!important;}
+  .premium-card,.premium-card:hover {transition:none!important;transform:none!important;}
+}
